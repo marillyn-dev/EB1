@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud al Día — Plataforma Médica Centrada en el Usuario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="mobile-shell" role="application" aria-label="Salud al Día App Móvil">
+    <!-- Barra superior del dispositivo -->
+    <div class="status-bar">
+      <span>Salud al Día</span>
+      <span>9:41 AM • 5G</span>
+    </div>
+
+    <div class="app-viewport">
+
+      <!-- ======================================================================
+           PANTALLA 1: PACIENTES TRABAJADORES CON POCO TIEMPO
+           Objetivo HCI: Eficiencia de uso, aceleradores y prevención de doble reserva
+           ====================================================================== -->
+      <section id="screen-workers" class="screen active" aria-label="Vista Pacientes Trabajadores">
+        <header class="header-clinical">
+          <h1>Hola, Carlos 👋</h1>
+          <p>Encuentra atención rápida cerca de tu oficina</p>
+
+          <!-- Buscador rápido con filtrado dinámico -->
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="worker-search"
+              placeholder="¿Qué molestia o chequeo necesitas?"
+              aria-label="¿Qué molestia o chequeo necesitas?"
+            />
+          </div>
+        </header>
+
+        <div class="section-body">
+          <!-- HCI: Visibilidad del estado del sistema (Confirmación de reserva) -->
+          <div id="worker-feedback" class="feedback-banner" role="status" aria-live="polite">
+            <span class="feedback-icon">✅</span>
+            <span id="worker-feedback-text"></span>
+          </div>
+
+          <!-- Bloque Sugerencia Óptima IA (HCI: Control de IA mediante criterios transparentes) -->
+          <div class="card ai-box">
+            <span class="ai-badge">✨ SUGERENCIA ÓPTIMA IA</span>
+            <p class="ai-prompt">
+              Prioriza tu agenda según lo que más valoras hoy:
+            </p>
+            <div class="chips-row" role="group" aria-label="Filtros de optimización IA">
+              <button class="filter-chip active" data-filter="nearest">Más cercano</button>
+              <button class="filter-chip" data-filter="wait">Menor espera</button>
+              <button class="filter-chip" data-filter="cost">Menor costo</button>
+              <button class="filter-chip" data-filter="today">Hoy mismo</button>
+            </div>
+            <p id="ai-explanation" class="ai-explanation">
+              IA ordenando por menor tiempo de traslado desde tu ubicación laboral.
+            </p>
+          </div>
+
+          <!-- Contenedor de tarjetas comparativas de sedes -->
+          <div id="clinics-container" class="clinics-list"></div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           PANTALLA 2: MADRES Y PADRES DE FAMILIA
+           Objetivo HCI: Control preventivo del usuario y transparencia en campañas
+           ====================================================================== -->
+      <section id="screen-family" class="screen" aria-label="Vista Madres y Padres de Familia">
+        <header class="header-clinical">
+          <h1>Salud Familiar 👨‍👩‍👦</h1>
+          <p>Gestiona vacunas y controles preventivos en un lugar</p>
+        </header>
+
+        <div class="section-body">
+          <!-- Selector de perfil familiar -->
+          <div>
+            <p class="section-label">SELECCIONA INTEGRANTE:</p>
+            <div class="family-selector" role="tablist">
+              <button class="profile-pill" data-member="mama">
+                <span class="avatar">👩</span>
+                <span class="name">Mamá</span>
+              </button>
+              <button class="profile-pill active" data-member="mateo">
+                <span class="avatar">👦</span>
+                <span class="name">Hijo: Mateo, 5 años</span>
+              </button>
+              <button class="profile-pill" data-member="papa">
+                <span class="avatar">👨</span>
+                <span class="name">Papá</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bloque Asistente Preventivo IA (HCI: Control del usuario sobre recomendaciones) -->
+          <div class="card ai-box">
+            <span class="ai-badge">🩺 ASISTENTE PREVENTIVO IA</span>
+            <p id="family-ai-title" class="family-ai-title">
+              Chequeos recomendados para Mateo (5 años):
+            </p>
+            <p class="family-ai-sub">
+              Activa o desactiva los criterios que deseas incluir en tu recordatorio:
+            </p>
+            <div id="family-criteria-list" class="ai-criteria-list"></div>
+          </div>
+
+          <!-- Feedback en tiempo real para inscripción o enlace copiado -->
+          <div id="family-feedback" class="feedback-banner" role="status" aria-live="polite">
+            <span class="feedback-icon-sm">✅</span>
+            <span id="family-feedback-text"></span>
+          </div>
+
+          <!-- Tarjeta de Campaña con indicador de escasez real y requisitos -->
+          <div class="card">
+            <div class="campaign-header">
+              <span class="badge-vigente">VIGENTE</span>
+              <span class="campaign-org">MINSA / Red Clínica</span>
+            </div>
+
+            <h2 class="campaign-title">Jornada de Vacunación Infantil</h2>
+            <p class="campaign-desc">
+              Refuerzo SPR, DPT y control de crecimiento sin costo adicional.
+            </p>
+
+            <!-- Barra de progreso dinámica de cupos -->
+            <div class="progress-wrapper">
+              <div class="progress-header">
+                <span id="slots-text" class="slots-highlight">Quedan 12 cupos disponibles de 50</span>
+                <span id="slots-percent">24%</span>
+              </div>
+              <div class="progress-track">
+                <div id="slots-bar" class="progress-fill" style="width: 24%;"></div>
+              </div>
+            </div>
+
+            <!-- Caja de alerta amarilla con requisitos previos (HCI: Prevención de errores) -->
+            <div class="alert-amber">
+              <strong>⚠️ Requisitos previos:</strong> Presentar DNI del menor, cartilla de vacunación física o digital y acudir sin fiebre en las últimas 48 horas.
+            </div>
+
+            <div class="btn-group-stack">
+              <button id="btn-enroll-child" class="btn-primary">
+                Inscribir a mi hijo
+              </button>
+              <button id="btn-share-campaign" class="btn-secondary">
+                🔗 Compartir ficha oficial
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           PANTALLA 3: ADULTOS MAYORES / BAJA EXPERIENCIA DIGITAL
+           Objetivo HCI: Diseño inclusivo, alto contraste, guía paso a paso y voz editable
+           ====================================================================== -->
+      <section id="screen-seniors" class="screen senior-screen" aria-label="Vista Adultos Mayores">
+        <header class="senior-header">
+          <div id="senior-step-badge" class="step-indicator">Paso 1 de 3: Elige tu atención</div>
+          <h1>¿Cómo podemos ayudarte hoy?</h1>
+        </header>
+
+        <div class="section-body senior-body">
+          <!-- Botón de accesibilidad: Lectura en voz alta simulada -->
+          <button id="btn-read-aloud" class="btn-voice-guide" aria-pressed="false">
+            <span class="voice-icon">🔊</span>
+            <span id="voice-btn-label">Escuchar instrucciones con voz</span>
+          </button>
+
+          <!-- Contenedor del Paso 1 -->
+          <div id="senior-step-1" class="senior-step-stack">
+            <button class="senior-option selected" data-service="Consulta Médica General">
+              <div class="icon-box">🩺</div>
+              <div class="senior-option-text">
+                <strong>Consulta Médica General</strong>
+                <span>Revisión de salud o recetas médicas</span>
+              </div>
+            </button>
+
+            <button class="senior-option" data-service="Vacunas y Controles">
+              <div class="icon-box">💉</div>
+              <div class="senior-option-text">
+                <strong>Vacunas y Controles</strong>
+                <span>Presión arterial, glucosa o vacunas</span>
+              </div>
+            </button>
+
+            <button class="senior-option" data-service="Hablar para pedir cita (IA)">
+              <div class="icon-box">🎙️</div>
+              <div class="senior-option-text">
+                <strong>Hablar para pedir cita (IA)</strong>
+                <span>Di con tus palabras lo que sientes</span>
+              </div>
+            </button>
+
+            <!-- Panel interactivo de dictado IA editable (HCI: Control del usuario antes de confirmar) -->
+            <div id="voice-ai-panel" class="voice-ai-panel">
+              <div class="voice-wave">
+                <span class="pulse-dot"></span>
+                <span>Escuchando... Puedes corregir el texto si deseas:</span>
+              </div>
+              <textarea id="voice-transcript" aria-label="Texto dictado por voz editable">Necesito una cita con medicina general por la mañana porque me duele un poco la rodilla.</textarea>
+              <button id="btn-simulate-dictation" class="btn-secondary btn-dictate-retry">
+                🔄 Simular nuevo dictado de voz
+              </button>
+            </div>
+
+            <button id="btn-senior-continue" class="btn-senior-continue">
+              CONTINUAR ➜
+            </button>
+          </div>
+
+          <!-- Contenedor del Paso 2 (Simulación de avance fluido) -->
+          <div id="senior-step-2" class="step-2-box">
+            <h2 class="step-2-title">✅ Atención seleccionada</h2>
+            <p id="senior-summary-text" class="step-2-summary"></p>
+            <button id="btn-senior-back" class="btn-senior-help btn-back-spacing">
+              ⬅ Volver al Paso 1
+            </button>
+          </div>
+
+          <!-- Botón de soporte humano siempre accesible (HCI: Ayuda y documentación) -->
+          <button id="btn-senior-support" class="btn-senior-help">
+            📞 Necesito ayuda / Llamar soporte
+          </button>
+
+          <div id="senior-feedback" class="feedback-banner senior-feedback" role="status">
+            <span>☎️</span>
+            <span id="senior-feedback-text"></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Barra de navegación inferior entre los 3 perfiles de usuario -->
+    <nav class="bottom-nav" aria-label="Selector de perfil de usuario">
+      <button class="nav-btn active" data-target="screen-workers">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        <span>Trabajadores</span>
+      </button>
+      <button class="nav-btn" data-target="screen-family">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <span>Familias</span>
+      </button>
+      <button class="nav-btn" data-target="screen-seniors">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        <span>Adulto Mayor</span>
+      </button>
+    </nav>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

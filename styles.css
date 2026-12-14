@@ -1,0 +1,806 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO & REGLA 60-30-10
+   60% Dominante: #FFFFFF y #F8FAFC (Limpieza, descanso visual, lectura)
+   30% Secundario: #155EEF (Confianza clínica, estructura, navegación)
+   10% Acento: #10B981 (Acciones principales y confirmaciones de éxito)
+   ========================================================================== */
+:root {
+  --bg-dominant-pure: #FFFFFF;
+  --bg-dominant-soft: #F8FAFC;
+  --brand-clinical: #155EEF;
+  --brand-clinical-dark: #1E40AF;
+  --brand-clinical-light: #EFF6FF;
+  --accent-emerald: #10B981;
+  --accent-emerald-dark: #059669;
+  --accent-emerald-light: #ECFDF5;
+  --alert-amber-bg: #FFFBEB;
+  --alert-amber-border: #F59E0B;
+  --alert-amber-text: #92400E;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-subtle: #E2E8F0;
+  --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-device: 0 20px 50px rgba(15, 23, 42, 0.15);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #E2E8F0;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* ==========================================================================
+   CONTENEDOR TIPO APP MÓVIL RESPONSIVA (HCI: Consistencia de plataforma)
+   ========================================================================== */
+.mobile-shell {
+  width: 100%;
+  max-width: 420px;
+  height: 840px;
+  max-height: 94vh;
+  background-color: var(--bg-dominant-soft);
+  border-radius: 32px;
+  box-shadow: var(--shadow-device);
+  border: 8px solid #1E293B;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.status-bar {
+  background-color: var(--brand-clinical);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 20px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-viewport {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 24px;
+  scroll-behavior: smooth;
+}
+
+.screen {
+  display: none;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   NAVEGACIÓN INFERIOR ENTRE SEGMENTOS (HCI: Reconocimiento antes que recuerdo)
+   ========================================================================== */
+.bottom-nav {
+  background-color: var(--bg-dominant-pure);
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 8px 6px 12px;
+  gap: 4px;
+  z-index: 20;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.nav-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.nav-btn span {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.nav-btn.active {
+  background-color: var(--brand-clinical-light);
+  color: var(--brand-clinical);
+}
+
+/* ==========================================================================
+   COMPONENTES COMUNES & BANNER DE FEEDBACK
+   ========================================================================== */
+.header-clinical {
+  background-color: var(--brand-clinical);
+  color: #FFFFFF;
+  padding: 16px 20px 24px;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.header-clinical h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.header-clinical p {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.section-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--bg-dominant-pure);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Botón de acción principal (10% Verde Esmeralda) */
+.btn-primary {
+  width: 100%;
+  background-color: var(--accent-emerald);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-emerald-dark);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* HCI: Prevención de errores - Estado visual claro cuando está deshabilitado */
+.btn-primary:disabled {
+  background-color: #94A3B8;
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  width: 100%;
+  background-color: var(--bg-dominant-pure);
+  color: var(--brand-clinical);
+  border: 1.5px solid var(--brand-clinical);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--brand-clinical-light);
+}
+
+/* Toast / Banner de confirmación (HCI: Visibilidad del estado del sistema) */
+.feedback-banner {
+  display: none;
+  background-color: var(--accent-emerald-light);
+  border: 1.5px solid var(--accent-emerald);
+  color: #065F46;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  font-weight: 600;
+  align-items: center;
+  gap: 10px;
+  animation: fadeIn 0.2s ease;
+}
+
+.feedback-banner.visible {
+  display: flex;
+}
+
+.feedback-icon {
+  font-size: 20px;
+}
+
+.feedback-icon-sm {
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   PANTALLA 1: PACIENTES TRABAJADORES (Eficiencia y mínima fricción)
+   ========================================================================== */
+.search-box {
+  margin-top: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--bg-dominant-pure);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.search-box input:focus {
+  outline: 2px solid var(--accent-emerald);
+}
+
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  width: 18px;
+  height: 18px;
+  stroke: var(--text-secondary);
+}
+
+.ai-box {
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+  border: 1.5px solid #BFDBFE;
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--brand-clinical);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.ai-prompt {
+  font-size: 13.5px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ai-explanation {
+  font-size: 12px;
+  color: var(--brand-clinical-dark);
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.filter-chip {
+  background-color: var(--bg-dominant-pure);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-chip.active {
+  background-color: var(--brand-clinical);
+  color: #FFFFFF;
+  border-color: var(--brand-clinical);
+}
+
+.clinics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.clinic-card {
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative;
+}
+
+.clinic-card.recommended {
+  border: 2px solid var(--brand-clinical);
+}
+
+.top-pick-tag {
+  display: none;
+  background-color: var(--brand-clinical-light);
+  color: var(--brand-clinical);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+
+.clinic-card.recommended .top-pick-tag {
+  display: inline-block;
+}
+
+.clinic-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.clinic-sub {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background-color: var(--bg-dominant-soft);
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.metric-item span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.metric-item strong {
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   PANTALLA 2: MADRES Y PADRES DE FAMILIA (Control preventivo y confianza)
+   ========================================================================== */
+.section-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.family-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.profile-pill {
+  background-color: var(--bg-dominant-pure);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.profile-pill .avatar {
+  font-size: 20px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.profile-pill .name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+.profile-pill.active {
+  border-color: var(--brand-clinical);
+  background-color: var(--brand-clinical-light);
+}
+
+.family-ai-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.family-ai-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* HCI: Control de IA - Interruptores para criterios preventivos */
+.ai-criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.criteria-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-dominant-soft);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.criteria-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  flex: 1;
+}
+
+.criteria-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand-clinical);
+  cursor: pointer;
+}
+
+.campaign-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.campaign-org {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.campaign-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.campaign-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.badge-vigente {
+  background-color: var(--accent-emerald);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.4px;
+}
+
+.progress-wrapper {
+  margin: 12px 0;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.slots-highlight {
+  color: var(--brand-clinical);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--brand-clinical);
+  transition: width 0.35s ease;
+}
+
+.alert-amber {
+  background-color: var(--alert-amber-bg);
+  border-left: 4px solid var(--alert-amber-border);
+  color: var(--alert-amber-text);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.btn-group-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   PANTALLA 3: ADULTOS MAYORES (Diseño inclusivo, alto contraste y voz)
+   ========================================================================== */
+.senior-screen {
+  background-color: #FFFFFF;
+  min-height: 100%;
+}
+
+.senior-header {
+  background-color: var(--brand-clinical-dark);
+  color: #FFFFFF;
+  padding: 20px;
+}
+
+.step-indicator {
+  background-color: #FFFFFF;
+  color: var(--brand-clinical-dark);
+  font-size: 15px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.senior-header h1 {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.senior-body {
+  gap: 18px;
+}
+
+.senior-step-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-voice-guide {
+  width: 100%;
+  background-color: #EFF6FF;
+  border: 2px solid var(--brand-clinical-dark);
+  color: var(--brand-clinical-dark);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-voice-guide.speaking {
+  background-color: var(--brand-clinical-dark);
+  color: #FFFFFF;
+}
+
+.voice-icon {
+  font-size: 22px;
+}
+
+.senior-option {
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 2.5px solid #334155;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.2s;
+}
+
+.senior-option.selected {
+  border-color: var(--brand-clinical-dark);
+  background-color: #EFF6FF;
+  box-shadow: 0 0 0 3px rgba(21, 94, 239, 0.25);
+}
+
+.senior-option .icon-box {
+  font-size: 28px;
+  min-width: 44px;
+  height: 44px;
+  background-color: #F1F5F9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.senior-option-text strong {
+  display: block;
+  font-size: 18px;
+  color: #0F172A;
+  margin-bottom: 2px;
+}
+
+.senior-option-text span {
+  font-size: 15px;
+  color: #334155;
+}
+
+/* Panel interactivo de dictado IA editable (HCI: Control y libertad del usuario) */
+.voice-ai-panel {
+  display: none;
+  background-color: #F8FAFC;
+  border: 2px solid var(--brand-clinical-dark);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.voice-ai-panel.visible {
+  display: block;
+}
+
+.voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand-clinical-dark);
+  margin-bottom: 10px;
+}
+
+.pulse-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #EF4444;
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.6; }
+  100% { transform: scale(0.95); opacity: 1; }
+}
+
+.voice-ai-panel textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 12px;
+  font-size: 17px;
+  line-height: 1.4;
+  border: 2px solid #475569;
+  border-radius: var(--radius-sm);
+  color: #0F172A;
+  margin-bottom: 10px;
+  resize: vertical;
+}
+
+.btn-dictate-retry {
+  font-size: 15px;
+  padding: 10px;
+}
+
+.btn-senior-continue {
+  width: 100%;
+  background-color: var(--accent-emerald-dark);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.btn-senior-help {
+  width: 100%;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 2px solid #0F172A;
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-back-spacing {
+  margin-bottom: 10px;
+}
+
+.step-2-box {
+  display: none;
+  background-color: #ECFDF5;
+  border: 2.5px solid var(--accent-emerald-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.step-2-box.visible {
+  display: block;
+}
+
+.step-2-title {
+  font-size: 21px;
+  color: #065F46;
+  margin-bottom: 8px;
+}
+
+.step-2-summary {
+  font-size: 17px;
+  color: #0F172A;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.senior-feedback {
+  font-size: 16px;
+}
